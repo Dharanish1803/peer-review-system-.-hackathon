@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerReview AI - AI-Powered Scientific Peer Review Assistant</title>
+    <meta name="description" content="Analyze research papers, evaluate methodology, and generate constructive feedback instantly with PeerReview AI.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-microscope"></i> PeerReview <span class="highlight">AI</span>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Error/Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <main>
+        <!-- Home View -->
+        <div id="home-view" class="view active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container hero-content">
+                    <h1>AI-Powered Scientific Peer Review Assistant</h1>
+                    <p class="subtitle">Analyze research papers, evaluate methodology, and generate constructive feedback instantly.</p>
+                    <a href="#upload-section" class="btn btn-primary btn-large">Upload Manuscript</a>
+                </div>
+            </section>
+
+            <!-- Upload Section -->
+            <section id="upload-section" class="upload-section dark-bg">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Start Analysis</h2>
+                        <p>Upload a PDF or DOCX file, or paste your manuscript text.</p>
+                    </div>
+                    
+                    <div class="upload-container">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-target="file-upload"><i class="fa-solid fa-file-arrow-up"></i> File Upload</button>
+                            <button class="tab-btn" data-target="text-input"><i class="fa-solid fa-keyboard"></i> Text Input</button>
+                        </div>
+                        
+                        <div id="file-upload" class="tab-content active">
+                            <div class="drop-zone" id="drop-zone">
+                                <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                                <h3>Drag & Drop Manuscript Here</h3>
+                                <p>or</p>
+                                <input type="file" id="file-input" accept=".pdf,.doc,.docx" hidden>
+                                <label for="file-input" class="btn btn-outline">Browse Files</label>
+                                <p class="file-hint">Supported formats: PDF, DOCX (Max 20MB)</p>
+                            </div>
+                        </div>
+
+                        <div id="text-input" class="tab-content">
+                            <textarea id="manuscript-text" placeholder="Paste your abstract or manuscript text here for quick analysis..."></textarea>
+                        </div>
+
+                        <button id="analyze-btn" class="btn btn-primary btn-block btn-analyze" disabled>
+                            <span>Analyze Paper</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Comprehensive Analysis Offerings</h2>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                            <h3>Methodology Analysis</h3>
+                            <p>Evaluates scientific rigor, experimental design, and reproducibility of the research framework.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper"><i class="fa-solid fa-calculator"></i></div>
+                            <h3>Statistical Evaluation</h3>
+                            <p>Validates statistical approaches, p-values, and data interpretation logic.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>Issue Detection</h3>
+                            <p>Highlights logical fallacies, contradictory claims, and unsubstantiated conclusions.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper"><i class="fa-solid fa-file-pen"></i></div>
+                            <h3>Automated Feedback</h3>
+                            <p>Generates structured, professional, and constructive feedback ready for authors.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="how-it-works dark-bg">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>How It Works</h2>
+                    </div>
+                    <div class="steps-grid">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Upload Manuscript</h3>
+                            <p>Submit your document securely or paste the text directly into the tool.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>AI Analyzes Content</h3>
+                            <p>Our advanced agents parse and evaluate specific sections (Methodology, Stats, etc).</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Structured Review Report</h3>
+                            <p>Receive a comprehensive, well-formatted review report outlining strengths and concerns.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dashboard Results View -->
+        <div id="dashboard-view" class="view">
+            <div class="container dashboard-container">
+                <div class="dashboard-header">
+                    <h2>Analysis Results</h2>
+                    <button id="back-btn" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Left Column: Summary -->
+                    <div class="results-main">
+                        <div class="result-card review-report">
+                            <h3><i class="fa-solid fa-file-contract"></i> Overall Review Report</h3>
+                            
+                            <div class="report-section strengths">
+                                <h4><i class="fa-solid fa-check-circle"></i> Strengths</h4>
+                                <ul id="report-strengths"></ul>
+                            </div>
+                            
+                            <div class="report-section weaknesses">
+                                <h4><i class="fa-solid fa-circle-exclamation"></i> Weaknesses</h4>
+                                <ul id="report-weaknesses"></ul>
+                            </div>
+                            
+                            <div class="report-section suggestions">
+                                <h4><i class="fa-solid fa-lightbulb"></i> Suggestions for Improvement</h4>
+                                <ul id="report-suggestions"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Specifics -->
+                    <div class="results-sidebar">
+                        <div class="result-card issue-card methodology-issues">
+                            <h4><i class="fa-solid fa-vial"></i> Methodology Issues</h4>
+                            <ul id="report-methodology"></ul>
+                        </div>
+                        
+                        <div class="result-card issue-card statistical-concerns">
+                            <h4><i class="fa-solid fa-chart-simple"></i> Statistical Concerns</h4>
+                            <ul id="report-statistical"></ul>
+                        </div>
+                        
+                        <div class="result-card actions-card">
+                            <button class="btn btn-primary btn-block"><i class="fa-solid fa-download"></i> Export PDF</button>
+                            <button class="btn btn-outline btn-block"><i class="fa-solid fa-copy"></i> Copy to Clipboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <h3 class="loading-text">AI is analyzing the manuscript...</h3>
+                <p class="loading-subtext" id="loading-status">Extracting text and identifying sections.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-info">
+                <div class="logo">
+                    <i class="fa-solid fa-microscope"></i> PeerReview <span class="highlight">AI</span>
+                </div>
+                <p>Empowering researchers with AI-driven insights to accelerate the peer review process.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>About Project</h4>
+                    <a href="#">Technology Stack</a>
+                    <a href="#">Privacy & Security</a>
+                </div>
+                <div class="link-group">
+                    <h4>Contact</h4>
+                    <a href="#">Support</a>
+                    <a href="#">Feedback</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PeerReview AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
